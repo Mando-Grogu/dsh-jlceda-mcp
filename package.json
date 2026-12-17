@@ -1,0 +1,60 @@
+{
+  "name": "dsh-jlceda-mcp",
+  "version": "0.1.0",
+  "description": "Unofficial DeepSeek Harness bundle that connects the local JLCEDA Pro desktop editor through its built-in MCP server.",
+  "license": "MIT",
+  "homepage": "https://github.com/Mando-Grogu/dsh-jlceda-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mando-Grogu/dsh-jlceda-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Mando-Grogu/dsh-jlceda-mcp/issues"
+  },
+  "type": "module",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "ea",
+    "jlceda",
+    "lceda",
+    "嘉立创eda",
+    "mcp",
+    "pcb",
+    "schematic"
+  ],
+  "exports": {
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./discover": "./lib/discover.cjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "lib/discover.cjs",
+    "scripts/doctor.mjs",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "bin": {
+    "jlceda-mcp-doctor": "scripts/doctor.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "engines": {
+    "node": ">=22.14.0",
+    "dsh": "^0.3.0-rc.3"
+  },
+  "os": [
+    "win32"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+# Local dependencies and generated packages
+node_modules/
+*.tgz
+*.log
+npm-debug.log*
+coverage/
+.DS_Store
+Thumbs.db

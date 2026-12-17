@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "JLCEDA Pro MCP connection",
+    "description": "Unofficial community bundle for DeepSeek Harness that connects the Windows JLCEDA Pro desktop editor through its built-in MCP server. After signing in, opening a project, and enabling the editor's MCP connection switch, an agent can run project, schematic, PCB, and export commands. It does not bundle the editor or create backups; AI may modify or export designs, so keep backups and review results. Requires DSH ^0.3.0-rc.3."
+  }
+}

@@ -1,0 +1,17 @@
+# The command is resolved when the bundle is applied. The discovery helper is
+# shipped in this package, installed in the active DSH profile. The desktop
+# runtime's process.env does not always carry DSH_PROFILE_DIR, so fall back to
+# the profile directory as process.cwd() or an absolute CLI argument. Override
+# editor discovery with JLCEDA_PRO_PATH when the app is installed elsewhere.
+- insert:
+    - id: mcp-jlceda
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: jlceda
+        transport: stdio
+        command: !!js "(() => {  const req = process.getBuiltinModule('module').createRequire;  const fs = process.getBuiltinModule('fs');  const candidates = [process.env.DSH_PROFILE_DIR, process.cwd(), ...process.argv.slice(1).filter((arg) => typeof arg === 'string' && fs.existsSync(arg + '/package.json'))];  let lastError;  for (const candidate of candidates) {   if (!candidate) continue;   try { return req(candidate + '/package.json')('dsh-jlceda-mcp/discover').resolveLcedaExecutable(); }   catch (error) { if (error && typeof error.code === 'string' && error.code.startsWith('JLCEDA_')) throw error; lastError = error; }  }  throw lastError || new Error('Unable to locate the installed dsh-jlceda-mcp package.'); })()"
+        args:
+          - '--mcp'
+          - 'stdio'
+        toolCallTimeoutMs: 120000
+        failOnStartupError: true
